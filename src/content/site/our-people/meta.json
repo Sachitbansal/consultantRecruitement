@@ -1,27 +1,8 @@
 {
   "title": "Our People: The Operators Behind GOP | GOP",
-  "description": "Meet GOP's people: Project Delivery Partners Atul Saxena and Mahaveer Upadhyaya, and a collective with 100+ years of combined hands-on experience.",
+  "description": "Meet GOP's people: a Project Delivery Partner and practice leads in go-to-market, manufacturing, procurement, governance and AI-enabled transformation.",
   "ogImage": "/assets/img/og-gop-operator-led-growth.png",
   "nodes": [
-    {
-      "@type": "Person",
-      "@id": "https://gop.sbssdigital.com/our-people/#atul",
-      "name": "Atul Saxena",
-      "jobTitle": "Project Delivery Partner",
-      "description": "25+ years in business transformation, value capture and scaling operations; owns diagnostics and roadmaps at GOP.",
-      "image": "https://gop.sbssdigital.com/assets/img/team-atul-saxena.webp",
-      "worksFor": {
-        "@id": "https://gop.sbssdigital.com/#organization"
-      },
-      "url": "https://gop.sbssdigital.com/our-people/#atul",
-      "knowsAbout": [
-        "Business transformation",
-        "Go-to-market strategy",
-        "Demand generation",
-        "Brand building",
-        "Growth diagnostics"
-      ]
-    },
     {
       "@type": "Person",
       "@id": "https://gop.sbssdigital.com/our-people/#mahaveer",
@@ -48,6 +29,134 @@
           "@type": "CollegeOrUniversity",
           "name": "Walchand College of Engineering, Sangli"
         }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://gop.sbssdigital.com/our-people/#atul",
+      "name": "Atul Saxena",
+      "jobTitle": "Practice Lead, Go-to-Market & Demand Excellence",
+      "description": "Business strategy and strategic marketing leader with 25+ years across retail, fintech, media and IT, specialising in go-to-market and growth diagnostics.",
+      "image": "https://gop.sbssdigital.com/assets/img/team-atul-saxena.webp",
+      "worksFor": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "url": "https://gop.sbssdigital.com/our-people/#atul",
+      "knowsAbout": [
+        "Go-to-market strategy",
+        "Growth diagnostics",
+        "Demand generation",
+        "Brand positioning",
+        "Channel and partner strategy",
+        "CRM and sales systems"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Technology Delhi"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://gop.sbssdigital.com/our-people/#shailesh",
+      "name": "Shailesh Oak",
+      "jobTitle": "Practice Lead, Manufacturing Excellence & Factory Performance",
+      "description": "30 years in manufacturing, 20 at Siemens rising to Head - Manufacturing; Lean implemented with 70+ manufacturers.",
+      "image": "https://gop.sbssdigital.com/assets/img/team-shailesh-oak.webp",
+      "worksFor": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "url": "https://gop.sbssdigital.com/our-people/#shailesh",
+      "knowsAbout": [
+        "Lean manufacturing",
+        "Factory design",
+        "Line balancing",
+        "SMED",
+        "TPM and OEE",
+        "Six Sigma"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Veermata Jijabai Technological Institute (VJTI), Mumbai"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Welingkar Institute of Management"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://gop.sbssdigital.com/our-people/#madan",
+      "name": "Madan Kotha",
+      "jobTitle": "Practice Lead, Procurement & Supply Chain",
+      "description": "30+ years in procurement and supply chain; 14 years as Sr. GM Purchase at Kabra Extrusiontechnik managing about INR 144 crore of annual buying.",
+      "image": "https://gop.sbssdigital.com/assets/img/team-madan-kotha.webp",
+      "worksFor": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "url": "https://gop.sbssdigital.com/our-people/#madan",
+      "knowsAbout": [
+        "Strategic sourcing",
+        "Vendor development",
+        "Cost reduction",
+        "Inventory control",
+        "Kanban",
+        "SAP MM"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Institute of Management Development and Research (IMDR), Pune"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://gop.sbssdigital.com/our-people/#neetu",
+      "name": "Neetu Bansal",
+      "jobTitle": "Practice Lead, Institutional Governance & Compliance",
+      "description": "Fellow Company Secretary and lawyer with 10+ years in secretarial compliance, corporate legal, M&A due diligence and board governance.",
+      "image": "https://gop.sbssdigital.com/assets/img/team-neetu-bansal.webp",
+      "worksFor": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "url": "https://gop.sbssdigital.com/our-people/#neetu",
+      "knowsAbout": [
+        "Corporate governance",
+        "Secretarial compliance",
+        "Companies Act",
+        "Mergers and acquisitions due diligence",
+        "POSH compliance",
+        "Whistle-blower investigations"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Panjab University"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://gop.sbssdigital.com/our-people/#nitin",
+      "name": "Nitin Deshmukh",
+      "jobTitle": "Practice Lead, AI-enabled Digital Transformation",
+      "description": "24 years in IT, 18 at Amdocs leading a 200+ person Data & AI organisation and taking 15+ GenAI and Agentic AI solutions into production.",
+      "image": "https://gop.sbssdigital.com/assets/img/team-nitin-deshmukh.webp",
+      "worksFor": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "url": "https://gop.sbssdigital.com/our-people/#nitin",
+      "knowsAbout": [
+        "Digital transformation",
+        "Generative AI",
+        "Agentic AI",
+        "Data platforms",
+        "Management information systems",
+        "AI governance"
       ]
     },
     {

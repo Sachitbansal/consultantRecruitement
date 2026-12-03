@@ -59,7 +59,6 @@ const BANNED = [
   [/\bAvne+e?sh\b/i, "non-public partner name"],
   [/\bAvnish\b/i, "non-public partner name"],
   [/\bSheetal\b/i, "non-public partner name"],
-  [/\bShailesh\b/i, "non-public partner name"],
   [/\bPankaj\b/i, "non-public partner name"],
   [/\bIDOS\b/i, "non-public entity name"],
 ];
