@@ -4,6 +4,8 @@ import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import {
   faqAccordion,
+  withSections,
+  withToc,
   getAllPages,
   getPage,
   jsonLdFor,
@@ -49,7 +51,7 @@ export default function SitePage({ params }: Props) {
       {page.kind === "home" && (
         <script dangerouslySetInnerHTML={{ __html: legacyAnchors }} />
       )}
-      <main id="main" dangerouslySetInnerHTML={{ __html: faqAccordion(page.html) }} />
+      <main id="main" dangerouslySetInnerHTML={{ __html: withSections(withToc(faqAccordion(page.html), page), page) }} />
       <SiteFooter />
       <script
         type="application/ld+json"

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
-import { contact, enquiry, site } from "@/lib/gop-content";
+import { contact, enquiry } from "@/lib/gop-content";
 import {
   abs,
   breadcrumbNode,
@@ -57,7 +57,6 @@ export default function ContactPage() {
             </nav>
             <h1>{enquiry.hero.heading}</h1>
             <p className="lead">{enquiry.hero.sub}</p>
-            <p className="hindi">{site.hindi}</p>
             <p className="byline">
               By <strong>GOP Editorial</strong> &middot; Updated{" "}
               <time dateTime={UPDATED}>24 October 2026</time>
@@ -70,48 +69,69 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <div className="wrap prose">
-          <p className="answer">
-            <strong>How do I contact GOP?</strong> {enquiry.answer}
-          </p>
-
-          <h2>{enquiry.audiences.heading}</h2>
-          <p>{enquiry.audiences.intro}</p>
-          <div className="grid">
-            {enquiry.audiences.columns.map((column) => (
-              <div className="card" key={column.title}>
-                <h3>{column.title}</h3>
-                <ul>
-                  {column.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+        <div className="wrap prose sectioned">
+          <div className="sec-lead">
+            <p className="answer">
+              <strong>How do I contact GOP?</strong> {enquiry.answer}
+            </p>
           </div>
 
-          <h2>{enquiry.steps.heading}</h2>
-          <p>{enquiry.steps.intro}</p>
-          <div className="grid">
-            {enquiry.steps.items.map((step, i) => (
-              <div className="card" key={step.title}>
-                <span className="num">{i + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
+          <section className="sec">
+            <h2>{enquiry.audiences.heading}</h2>
+            <div className="sec-text">
+              <p>{enquiry.audiences.intro}</p>
+            </div>
+            <div className="sec-wide">
+              <div className="grid">
+                {enquiry.audiences.columns.map((column) => (
+                  <div className="card" key={column.title}>
+                    <h3>{column.title}</h3>
+                    <ul>
+                      {column.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          </section>
 
-          <h2 id="form">{contact.heading}</h2>
-          <p>
-            Email <a href={`mailto:${contact.email}`}>{contact.email}</a> or use
-            the form.
-          </p>
-          <ContactForm />
-          <p className="note">
-            We use your details only to respond to your enquiry. See the{" "}
-            <a href="/privacy-policy/">privacy policy</a>.
-          </p>
+          <section className="sec">
+            <h2>{enquiry.steps.heading}</h2>
+            <div className="sec-text">
+              <p>{enquiry.steps.intro}</p>
+            </div>
+            <div className="sec-wide">
+              <div className="grid steps">
+                {enquiry.steps.items.map((step, i) => (
+                  <div className="card" key={step.title}>
+                    <span className="num">{i + 1}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* The form gets the wide right-hand column; the left holds the heading and the alternatives. */}
+          <section className="sec sec-form" id="form">
+            <div className="form-aside">
+              <h2>{contact.heading}</h2>
+              <p>
+                Email <a href={`mailto:${contact.email}`}>{contact.email}</a> or use
+                the form.
+              </p>
+              <p className="note">
+                We use your details only to respond to your enquiry. See the{" "}
+                <a href="/privacy-policy/">privacy policy</a>.
+              </p>
+            </div>
+            <div className="form-panel">
+              <ContactForm />
+            </div>
+          </section>
         </div>
       </main>
       <SiteFooter />

@@ -45,7 +45,7 @@ export const audiences = [
 
 export const enquiry = {
   hero: {
-    heading: "Let’s Start with the Business Challenge.",
+    heading: "Let’s start with the business challenge.",
     sub: "Whether you want to grow a business, explore an investment opportunity or improve portfolio performance, tell us what you are trying to achieve.",
   },
   answer:

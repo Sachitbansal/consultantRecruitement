@@ -1,47 +1,51 @@
 import { site } from "@/lib/gop-content";
 import { audienceLinks, legalLinks } from "./nav";
 
-const explore = [
-  ...audienceLinks,
+// Links grouped so the columns balance: who GOP works with, the firm itself,
+// and reading plus contact. Legal links sit in the bottom bar.
+const company = [
   { href: "/what-we-do/", label: "What We Do" },
   { href: "/our-approach/", label: "Our Approach" },
   { href: "/about/", label: "About GOP" },
   { href: "/our-people/", label: "Our People" },
   { href: "/experience-outcomes/", label: "Experience and Outcomes" },
+];
+const resources = [
   { href: "/insights/", label: "Insights" },
   { href: "/glossary/", label: "Glossary" },
-  { href: "/contact/", label: "Contact" },
 ];
+
+function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+  return (
+    <nav aria-label={title}>
+      <h2>{title}</h2>
+      <ul>
+        {links.map((link) => (
+          <li key={link.href}>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div className="fcols">
-          <div>
-            <h2>Growth Operating Partners</h2>
+          <div className="fbrand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/gop-mark-light.png" alt="GOP Growth Operating Partners" width={120} height={46} loading="lazy" />
             <p>{site.tagline}</p>
             <p className="tag">{site.hindi}</p>
-            <p>
-              A vertical of{" "}
-              <a href={site.parent.url} rel="noopener">
-                {site.parent.name}
-              </a>
-              .
-            </p>
           </div>
+          <Column title="Who we work with" links={audienceLinks} />
+          <Column title="Company" links={company} />
           <div>
-            <h2>Explore</h2>
-            <ul>
-              {explore.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2>Contact</h2>
+            <Column title="Resources" links={resources} />
+            <h2 className="fsub">Contact</h2>
             <ul>
               <li>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -51,22 +55,31 @@ export default function SiteFooter() {
                   GOP on LinkedIn
                 </a>
               </li>
-            </ul>
-            <h2 style={{ marginTop: "1.2em" }}>Legal</h2>
-            <ul>
-              {legalLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))}
+              <li>
+                <a href="/contact/">Contact form</a>
+              </li>
             </ul>
           </div>
         </div>
-        <p className="fine">gop.sbssdigital.com</p>
+        <div className="fbar">
+          <p>
+            &copy; {new Date().getFullYear()} Growth Operating Partners, a vertical of{" "}
+            <a href={site.parent.url} rel="noopener">
+              {site.parent.name}
+            </a>
+            .
+          </p>
+          <ul>
+            {legalLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
         <p className="fine2">
-          &copy; {new Date().getFullYear()} Growth Operating Partners. All rights reserved.
-          Outcomes shown on this site are prior-career work of GOP practice leads, not
-          GOP client results, unless stated otherwise.
+          Outcomes shown on this site are prior-career work of GOP practice leads, not GOP client
+          results, unless stated otherwise.
         </p>
       </div>
     </footer>

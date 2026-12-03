@@ -231,6 +231,122 @@ export function faqAccordion(html: string): string {
   return html.slice(0, start) + section + html.slice(end);
 }
 
+/**
+ * "On this page" contents for long reading pages (articles and lever pages):
+ * gives each h2 an id and puts a plain list of links beside the text. Server
+ * rendered, so the jump links are in the HTML that crawlers and agents read.
+ */
+export function withToc(html: string, page: SitePage): string {
+  if (page.kind !== "article" && page.kind !== "lever") return html;
+  const open = '<div class="wrap prose">';
+  const at = html.indexOf(open);
+  if (at < 0) return html;
+  const used = new Set<string>();
+  const items: string[] = [];
+  const tail = html.slice(at);
+  const ctaIdx = tail.indexOf('<section class="cta"');
+  const proseEnd = ctaIdx < 0 ? tail.length : ctaIdx;
+  const body = tail.slice(0, proseEnd).replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
+    let id = decode(inner.replace(/<[^>]+>/g, ""))
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 60);
+    while (used.has(id)) id += "-2";
+    used.add(id);
+    items.push(`<li><a href="#${id}">${inner}</a></li>`);
+    return `<h2 id="${id}">${inner}</h2>`;
+  }) + tail.slice(proseEnd);
+  if (items.length < 3) return html;
+  const toc = `<nav class="toc" aria-label="On this page"><p>On this page</p><ol>${items.join("")}</ol></nav>`;
+  // The prose block closes right before the CTA band (or at the end).
+  const ctaAt = body.indexOf('<section class="cta"');
+  const close = body.lastIndexOf("</div>", ctaAt < 0 ? body.length : ctaAt);
+  if (close < 0) return html;
+  const wrapped =
+    body.slice(0, close).replace(open, `<div class="wrap prose has-toc">${toc}<div class="toc-body">`) +
+    "</div>" +
+    body.slice(close);
+  return html.slice(0, at) + wrapped;
+}
+
+const VOID = new Set(["img", "br", "hr", "input", "source", "meta", "link", "wbr"]);
+
+/** Split an HTML fragment into its top-level elements (text between them is dropped). */
+function topLevel(fragment: string): string[] {
+  const out: string[] = [];
+  const re = /<\/?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>/g;
+  let depth = 0;
+  let start = -1;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(fragment))) {
+    const tag = m[1].toLowerCase();
+    const closing = m[0].startsWith("</");
+    const selfClosing = VOID.has(tag) || m[0].endsWith("/>");
+    if (!closing) {
+      if (depth === 0) start = m.index;
+      if (!selfClosing) depth++;
+      else if (depth === 0) out.push(m[0]);
+    } else {
+      depth--;
+      if (depth === 0 && start >= 0) {
+        out.push(fragment.slice(start, re.lastIndex));
+        start = -1;
+      }
+    }
+  }
+  return out;
+}
+
+const tagOf = (el: string) => el.match(/^<([a-zA-Z0-9]+)/)?.[1].toLowerCase() ?? "";
+/** Elements that read as running text, and so sit in the right-hand column. */
+const isText = (el: string) => {
+  const t = tagOf(el);
+  if (t === "p" || t === "h3" || t === "blockquote") return true;
+  if (t === "ul" || t === "ol") return !/^<[uo]l class=/.test(el);
+  if (t === "details") return el.startsWith('<details class="faq"');
+  if (t === "dl") return el.startsWith('<dl class="glossary"');
+  return false;
+};
+
+/**
+ * Overview pages as sections: each h2 starts a <section>, its heading on the
+ * left, the running text that follows it on the right, and wide pieces
+ * (cards, tables, timelines) across the full width beneath. Everything stays
+ * server-rendered HTML in the original order, so crawlers read the same page.
+ */
+export function withSections(html: string, page: SitePage): string {
+  if (page.kind !== "home" && page.kind !== "hub") return html;
+  const open = '<div class="wrap prose">';
+  const at = html.indexOf(open);
+  if (at < 0) return html;
+  const ctaAt = html.indexOf('<section class="cta"', at);
+  const close = html.lastIndexOf("</div>", ctaAt < 0 ? html.length : ctaAt);
+  const inner = html.slice(at + open.length, close);
+  const els = topLevel(inner);
+  const firstH2 = els.findIndex((e) => tagOf(e) === "h2");
+  if (firstH2 < 0) return html;
+
+  const parts: string[] = [];
+  const lead = els.slice(0, firstH2);
+  if (lead.length) parts.push(`<div class="sec-lead">${lead.join("\n")}</div>`);
+  let i = firstH2;
+  while (i < els.length) {
+    const h2 = els[i++];
+    const text: string[] = [];
+    while (i < els.length && isText(els[i])) text.push(els[i++]);
+    const wide: string[] = [];
+    while (i < els.length && tagOf(els[i]) !== "h2") wide.push(els[i++]);
+    parts.push(
+      `<section class="sec${text.length ? "" : " sec-solo"}">${h2}` +
+        (text.length ? `<div class="sec-text">${text.join("\n")}</div>` : "") +
+        (wide.length ? `<div class="sec-wide">${wide.join("\n")}</div>` : "") +
+        `</section>`,
+    );
+  }
+  return html.slice(0, at) + '<div class="wrap prose sectioned">' + parts.join("\n") + html.slice(close);
+}
+
 /** Breadcrumb trail from the visible crumbs nav. */
 export function crumbsOf(html: string, page: SitePage): { name: string; url: string }[] {
   const nav = html.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
