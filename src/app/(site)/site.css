@@ -267,7 +267,7 @@ h1,h2,h3{font-family:var(--serif);color:var(--navy);font-weight:600;text-wrap:ba
 .team-strip span{display:block;font-size:.86rem;color:var(--muted);line-height:1.4;margin-top:.2em}
 
 /* -------------------------------------------------------------- our people */
-.roster{list-style:none;padding:0!important;margin:1.8em 0 1em;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.roster{list-style:none;padding:0!important;margin:1.8em 0 1em;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px}
 .roster li{margin:0}
 .roster a{display:block;text-decoration:none;color:var(--ink)}
 .roster img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);background:var(--tint)}
@@ -361,7 +361,6 @@ form.enq button:disabled{opacity:.7;cursor:progress}
   .levers{grid-template-columns:repeat(3,1fr)}
   .levers li:nth-child(4){border-left:0}
   .levers li:nth-child(n+4){border-top:1px solid var(--line)}
-  .roster{grid-template-columns:repeat(3,1fr)}
   .grid.steps{grid-template-columns:repeat(3,1fr);row-gap:32px}
   .grid.steps .card:nth-child(3)::before{display:none}
 }
@@ -577,3 +576,6 @@ form.enq button:disabled{opacity:.7;cursor:progress}
   .sec-form .form-aside{position:static;margin-bottom:20px}
   .sec-form .form-panel{grid-column:1}
 }
+
+/* 8-person team strip: 4x2 grid on wider screens, swipe row on phones */
+@media(min-width:641px){.team-strip{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:28px 22px}}

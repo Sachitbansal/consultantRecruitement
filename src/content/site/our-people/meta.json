@@ -1,6 +1,6 @@
 {
   "title": "Our People: The Operators Behind GOP | GOP",
-  "description": "Meet GOP's people: a Project Delivery Partner and practice leads in go-to-market, manufacturing, procurement, governance and AI-enabled transformation.",
+  "description": "Meet GOP's people: partners and practice leads in growth, sales, go-to-market, manufacturing, procurement, governance and AI-enabled transformation.",
   "ogImage": "/assets/img/og-gop-operator-led-growth.png",
   "nodes": [
     {
@@ -33,6 +33,40 @@
     },
     {
       "@type": "Person",
+      "@id": "https://gop.sbssdigital.com/our-people/#neeraj",
+      "name": "Neeraj Shukla",
+      "jobTitle": "Partner, Growth & Value Creation",
+      "description": "27 years in revenue growth, market expansion and P&L leadership; has managed INR 900 crore+ business portfolios and led teams of 650+.",
+      "image": "https://gop.sbssdigital.com/assets/img/team-neeraj-shukla.webp",
+      "worksFor": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "url": "https://gop.sbssdigital.com/our-people/#neeraj",
+      "knowsAbout": [
+        "Revenue growth",
+        "Channel development",
+        "Customer acquisition",
+        "Market expansion",
+        "P&L management",
+        "Investment readiness"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Management Ahmedabad"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "XLRI Jamshedpur"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "MICA"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
       "@id": "https://gop.sbssdigital.com/our-people/#atul",
       "name": "Atul Saxena",
       "jobTitle": "Practice Lead, Go-to-Market & Demand Excellence",
@@ -55,6 +89,26 @@
           "@type": "CollegeOrUniversity",
           "name": "Indian Institute of Technology Delhi"
         }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://gop.sbssdigital.com/our-people/#rajiv",
+      "name": "Rajiv Tandon",
+      "jobTitle": "Practice Lead, Sales & Distribution Excellence",
+      "description": "Sales and distribution leader with 35+ years across pharmaceuticals, consumer electronics and manufacturing inputs.",
+      "image": "https://gop.sbssdigital.com/assets/img/team-rajiv-tandon.webp",
+      "worksFor": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "url": "https://gop.sbssdigital.com/our-people/#rajiv",
+      "knowsAbout": [
+        "Channel development",
+        "Distributor and dealer networks",
+        "Sales-team building",
+        "Sales planning",
+        "Market expansion",
+        "Collections"
       ]
     },
     {
