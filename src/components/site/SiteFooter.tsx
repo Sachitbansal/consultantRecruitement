@@ -19,6 +19,7 @@ const resources = [
   { href: "/scorecard/", label: "SCALE Scorecard" },
   { href: "/resources/investor-readiness-checklist/", label: "Investor-Readiness Checklist" },
   { href: "/faqs/", label: "FAQs" },
+  { href: "/ai-info/", label: "About GOP for AI assistants" },
 ];
 
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
@@ -59,6 +60,11 @@ export default function SiteFooter() {
               <li>
                 <a href={site.linkedin} rel="noopener me" target="_blank">
                   GOP on LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href={site.quora} rel="noopener me" target="_blank">
+                  GOP on Quora
                 </a>
               </li>
               <li>

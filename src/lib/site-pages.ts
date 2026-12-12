@@ -385,8 +385,9 @@ export function organizationNode(): JsonLdNode {
     logo: abs("/assets/img/gop-growth-operating-partners-logo.webp"),
     image: abs(site.ogImage),
     slogan: site.tagline,
-    description: site.about,
+    description: `${site.entity}. ${site.about}`,
     email: site.email,
+    address: { "@type": "PostalAddress", ...site.legal.address },
     foundingDate: site.foundingDate,
     areaServed: { "@type": "Country", name: "India" },
     knowsAbout: [
@@ -407,13 +408,24 @@ export function organizationNode(): JsonLdNode {
       "@type": "BusinessAudience",
       audienceType: "Promoter-led businesses (primarily INR 150-500 crore revenue), and mid-market investors (PE and VC funds, family offices and UHNI portfolios)",
     },
+    // GOP is a vertical (department) of the legal entity, SBSSdigital LLP.
     parentOrganization: {
       "@type": "Organization",
       "@id": `${site.parent.url}/#organization`,
       name: site.parent.name,
+      legalName: site.legal.name,
       url: site.parent.url,
+      foundingDate: site.legal.incorporatedIso,
+      address: { "@type": "PostalAddress", ...site.legal.address },
+      taxID: site.legal.gstin,
+      identifier: [
+        { "@type": "PropertyValue", propertyID: "LLPIN", value: site.legal.llpin },
+        { "@type": "PropertyValue", propertyID: "GSTIN", value: site.legal.gstin },
+        { "@type": "PropertyValue", propertyID: "Udyam", value: site.legal.udyam },
+      ],
+      department: { "@id": ORG_ID },
     },
-    sameAs: [site.linkedin, site.parent.url],
+    sameAs: [site.linkedin, site.quora, site.parent.url],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "enquiries",
@@ -467,7 +479,7 @@ export function jsonLdFor(page: SitePage): JsonLdNode {
   const isHomeOrAbout = page.kind === "home" || page.path === "/about/";
 
   if (isHomeOrAbout) graph.push(organizationNode());
-  if (page.kind === "home") graph.push(websiteNode());
+  graph.push(websiteNode());
 
   const crumbs = crumbsOf(page.html, page);
   if (crumbs.length) graph.push(breadcrumbNode(crumbs));
@@ -571,6 +583,7 @@ export function reactPageJsonLd(opts: {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      websiteNode(),
       breadcrumbNode(opts.crumbs.map((c) => ({ name: c.name, url: abs(c.path) }))),
       {
         "@type": "WebPage",

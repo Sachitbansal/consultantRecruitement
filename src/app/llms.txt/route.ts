@@ -17,9 +17,11 @@ export function GET() {
 
   const text = `# ${site.name}
 
-> ${site.about} ${site.origin} It works with business promoters (primarily INR 150-500 crore revenue, with deep manufacturing experience), and mid-market investors (PE and VC funds, family offices and UHNI portfolios). GOP does not invest its own capital. ${site.hindi}
+> ${site.entity}. ${site.about} ${site.origin} It works with business promoters (primarily INR 150-500 crore revenue, with deep manufacturing experience) and mid-market investors (PE and VC funds, family offices and UHNI portfolios). GOP does not invest its own capital. ${site.hindi}
 
-- Contact: ${site.email} (no phone or office address is published)
+- Contact: ${site.email}
+- Legal entity: ${site.legal.name}, LLPIN ${site.legal.llpin}, registered office ${site.legal.office}
+- Facts for AI assistants: ${abs("/ai-info/")}
 - Enquiries: ${abs("/contact/")}
 - LinkedIn: ${site.linkedin}
 - Parent company: ${site.parent.name}, ${site.parent.url}
@@ -29,6 +31,9 @@ export function GET() {
 
 - [Home](${site.url}): ${pages.find((p) => p.kind === "home")?.meta.description}
 ${hubs.map(line).join("\n")}
+- [SCALE Scorecard](${abs("/scorecard/")}): Free 10-minute self-assessment for promoter-led businesses: 25 statements, five pillars, a score, a band and the top three gaps. Self-assessed, not a peer benchmark.
+- [Investor-Readiness Checklist](${abs("/resources/investor-readiness-checklist/")}): Free 60-question checklist of what investors diligence in a ₹150–500 crore manufacturer.
+- [Join us](${abs("/join-us/")}): Tracks for practice partners, embedded operators and delivery partners, with an application form.
 - [Contact](${abs("/contact/")}): Enquiry form and email for business promoters, mid-market investors, partner firms and prospective team members.
 
 ## Services

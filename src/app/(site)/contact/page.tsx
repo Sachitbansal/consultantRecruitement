@@ -7,6 +7,7 @@ import {
   abs,
   breadcrumbNode,
   jsonLdScript,
+  websiteNode,
   pageMetadata,
 } from "@/lib/site-pages";
 
@@ -27,6 +28,7 @@ export const metadata: Metadata = pageMetadata({
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
+    websiteNode(),
     breadcrumbNode([
       { name: "Home", url: abs("/") },
       { name: "Contact", url: abs(PATH) },

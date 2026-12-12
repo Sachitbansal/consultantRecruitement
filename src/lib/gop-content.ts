@@ -19,6 +19,11 @@ export const site = {
   url: "https://gop.sbssdigital.com/",
   email: "gop@sbssdigital.com",
   linkedin: "https://www.linkedin.com/showcase/growthoperatingpartners/",
+  /** GOP's Quora profile (footer and Organization sameAs). */
+  quora: process.env.QUORA_URL ?? "https://www.quora.com/profile/Avneesh-Bansal-10",
+  /** The one entity name used in the footer, About, JSON-LD and llms.txt. */
+  entity:
+    "Growth Operating Partners (GOP), the business transformation and value creation vertical of SBSSdigital LLP",
   parent: { name: "SBSSdigital", url: "https://sbssdigital.com" },
   /** Legal entity facts. Shown in the footer, on /about/ and /contact/, and in JSON-LD. */
   legal: {
@@ -46,7 +51,7 @@ export const site = {
     "GOP is an operator-led growth and value-creation partner that helps promoter-led businesses scale profitably, become investment-ready, access growth capital, and deliver measurable returns after investment.",
   /** Where GOP comes from: the parent-company and credential line. */
   origin:
-    "GOP (Growth Operating Partners) is the business transformation and value creation vertical of SBSSdigital. Several cohort mates from the IIM Calcutta Executive Programme have come together to build and scale GOP, an operator-led collective of senior professionals with 100+ years of combined hands-on experience.",
+    "Growth Operating Partners (GOP) is the business transformation and value creation vertical of SBSSdigital LLP. Several cohort mates from the IIM Calcutta Executive Programme have come together to build and scale GOP, an operator-led collective of senior professionals with 100+ years of combined hands-on experience.",
   ogImage: "/assets/img/og-gop-operator-led-growth.png",
 };
 
