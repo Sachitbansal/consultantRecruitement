@@ -143,8 +143,10 @@ export default function LeadForm({ kind, fields, submitLabel, extra, onDone, not
       </div>
       <div className="field" data-invalid={errors.consent ? "true" : undefined}>
         <label className="check" htmlFor={`${uid}-consent`}>
-          <input {...ctl("consent")} type="checkbox" value="yes" required /> {CONSENT_TEXT[kind]} See the{" "}
-          <a href="/privacy-policy/">privacy policy</a>.
+          <input {...ctl("consent")} type="checkbox" value="yes" required />
+          <span>
+            {CONSENT_TEXT[kind]} See the <a href="/privacy-policy/">privacy policy</a>.
+          </span>
         </label>
         {err("consent")}
       </div>

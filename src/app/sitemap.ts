@@ -10,6 +10,7 @@ export const dynamic = "force-static";
 export const REACT_PAGES = [
   { path: "/contact/", modified: "2026-12-12", priority: 0.7 },
   { path: "/scorecard/", modified: "2026-12-12", priority: 0.8 },
+  { path: "/resources/investor-readiness-checklist/", modified: "2026-12-12", priority: 0.8 },
 ].map((p) => ({
   url: abs(p.path),
   lastModified: p.modified,
