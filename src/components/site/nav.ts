@@ -24,3 +24,23 @@ export const legalLinks = [
   { href: "/privacy-policy/", label: "Privacy Policy" },
   { href: "/disclaimer/", label: "Disclaimer" },
 ];
+
+/** Every basic page, in the order the full-screen menu lists them. */
+export const menuLinks: { href: string; label: string; sub?: { href: string; label: string }[] }[] = [
+  { href: "/", label: "Home" },
+  { href: "/business-promoters/", label: "For Business Promoters" },
+  { href: "/mid-market-investors/", label: "For Mid-Market Investors" },
+  { href: "/what-we-do/", label: "What We Do" },
+  { href: "/our-approach/", label: "Our Approach" },
+  { href: "/experience-outcomes/", label: "Experience and Outcomes" },
+  { href: "/gop-vs-consultants/", label: "GOP vs Consultants" },
+  { href: "/insights/", label: "Insights", sub: [{ href: "/glossary/", label: "Glossary" }] },
+  { href: "/scorecard/", label: "SCALE Scorecard" },
+  { href: "/resources/investor-readiness-checklist/", label: "Investor-Readiness Checklist" },
+  { href: "/about/", label: "About GOP" },
+  { href: "/our-people/", label: "Our People" },
+  { href: "/partners/", label: "Partner with Us" },
+  { href: "/join-us/", label: "Join Us" },
+  { href: "/faqs/", label: "FAQs" },
+  { href: "/contact/", label: "Contact Us" },
+];

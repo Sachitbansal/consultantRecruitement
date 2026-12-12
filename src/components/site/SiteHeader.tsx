@@ -1,10 +1,11 @@
 import { cta } from "@/lib/gop-content";
 import { audienceLinks, mainAfterServices, services } from "./nav";
+import SiteMenu from "./SiteMenu";
 
 /**
- * Plain <a> links, not next/link: every marketing page is static HTML, and a
- * full navigation keeps the CSS-only burger (checkbox) from staying open
- * across pages. "What We Do" is a <details> dropdown for the same reason.
+ * Plain <a> links, not next/link: every marketing page is static HTML.
+ * "What We Do" is a <details> dropdown. The top nav shows on wide screens;
+ * the full-screen menu (SiteMenu) lists every page on all screens.
  */
 export default function SiteHeader({ current }: { current: string }) {
   const isCurrent = (href: string) =>
@@ -27,12 +28,6 @@ export default function SiteHeader({ current }: { current: string }) {
             height={45}
           />
         </a>
-        <input type="checkbox" id="navtoggle" className="navtoggle" aria-label="Toggle menu" />
-        <label htmlFor="navtoggle" className="burger" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </label>
         <nav className="nav" aria-label="Main">
           {audienceLinks.map(link)}
           <details className="dd">
@@ -51,6 +46,7 @@ export default function SiteHeader({ current }: { current: string }) {
             {cta.label}
           </a>
         </nav>
+        <SiteMenu current={current} />
       </div>
     </header>
   );
