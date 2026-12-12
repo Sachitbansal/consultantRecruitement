@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
-import { contact, enquiry } from "@/lib/gop-content";
+import { contact, enquiry, site } from "@/lib/gop-content";
 import {
   abs,
   breadcrumbNode,
@@ -126,6 +126,9 @@ export default function ContactPage() {
               <p className="note">
                 We use your details only to respond to your enquiry. See the{" "}
                 <a href="/privacy-policy/">privacy policy</a>.
+              </p>
+              <p className="note">
+                {site.legal.name}, Gurugram, Haryana. LLPIN {site.legal.llpin}.
               </p>
             </div>
             <div className="form-panel">

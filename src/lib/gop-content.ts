@@ -20,6 +20,23 @@ export const site = {
   email: "gop@sbssdigital.com",
   linkedin: "https://www.linkedin.com/showcase/growthoperatingpartners/",
   parent: { name: "SBSSdigital", url: "https://sbssdigital.com" },
+  /** Legal entity facts. Shown in the footer, on /about/ and /contact/, and in JSON-LD. */
+  legal: {
+    name: "SBSSdigital LLP",
+    llpin: "AAV-5762",
+    incorporated: "23 January 2021",
+    incorporatedIso: "2021-01-23",
+    office: "H 82, Ground Floor, Pocket H, South City II, Sector 50, Gurugram, Haryana 122018",
+    address: {
+      streetAddress: "H 82, Ground Floor, Pocket H, South City II, Sector 50",
+      addressLocality: "Gurugram",
+      addressRegion: "Haryana",
+      postalCode: "122018",
+      addressCountry: "IN",
+    },
+    gstin: "06AEIFS8764F1ZL",
+    udyam: "UDYAM-HR-05-0014130",
+  },
   foundingDate: "2021",
   /**
    * The standard brand description. Keep it word-for-word identical on the
@@ -29,7 +46,7 @@ export const site = {
     "GOP is an operator-led growth and value-creation partner that helps promoter-led businesses scale profitably, become investment-ready, access growth capital, and deliver measurable returns after investment.",
   /** Where GOP comes from: the parent-company and credential line. */
   origin:
-    "GOP (Growth Operating Partners) is the growth consulting and strategy execution vertical of SBSSdigital. Several cohort mates from the IIM Calcutta Executive Programme have come together to build and scale GOP, an operator-led collective of senior professionals with 100+ years of combined hands-on experience.",
+    "GOP (Growth Operating Partners) is the business transformation and value creation vertical of SBSSdigital. Several cohort mates from the IIM Calcutta Executive Programme have come together to build and scale GOP, an operator-led collective of senior professionals with 100+ years of combined hands-on experience.",
   ogImage: "/assets/img/og-gop-operator-led-growth.png",
 };
 

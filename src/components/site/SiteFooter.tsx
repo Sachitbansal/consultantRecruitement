@@ -77,6 +77,11 @@ export default function SiteFooter() {
             ))}
           </ul>
         </div>
+        <p className="fine2 legal">
+          Growth Operating Partners (GOP) is a vertical of {site.legal.name}. LLPIN{" "}
+          {site.legal.llpin} &middot; Incorporated {site.legal.incorporated} &middot; Registered
+          office: {site.legal.office} &middot; GSTIN {site.legal.gstin}
+        </p>
         <p className="fine2">
           Outcomes shown on this site are prior-career work of GOP practice leads, not GOP client
           results, unless stated otherwise.
