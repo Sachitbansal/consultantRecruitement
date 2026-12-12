@@ -1,6 +1,6 @@
 {
   "title": "Our People: The Operators Behind GOP | GOP",
-  "description": "Meet GOP's people: partners and practice leads in growth, sales, go-to-market, manufacturing, procurement, governance and AI-enabled transformation.",
+  "description": "Meet GOP's people: partners, practice leads and a leadership coach across growth, sales, manufacturing, procurement, governance and AI transformation.",
   "ogImage": "/assets/img/og-gop-operator-led-growth.png",
   "nodes": [
     {
@@ -62,6 +62,40 @@
         {
           "@type": "CollegeOrUniversity",
           "name": "MICA"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://gop.sbssdigital.com/our-people/#prakash",
+      "name": "Prakash Raje",
+      "jobTitle": "Leadership Coach, Promoter Mindset & Orientation",
+      "description": "Leadership and sales capability coach with 35+ years in B2B engineering and industrial businesses.",
+      "image": "https://gop.sbssdigital.com/assets/img/team-prakash-raje.webp",
+      "worksFor": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "url": "https://gop.sbssdigital.com/our-people/#prakash",
+      "knowsAbout": [
+        "Leadership coaching",
+        "Promoter leadership",
+        "Sales leadership",
+        "Sales process",
+        "Change management",
+        "Pricing and marketing strategy"
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Technology (BHU) Varanasi"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Management Calcutta"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Jamnalal Bajaj Institute of Management Studies"
         }
       ]
     },

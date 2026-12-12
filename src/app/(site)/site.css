@@ -579,3 +579,11 @@ form.enq button:disabled{opacity:.7;cursor:progress}
 
 /* 8-person team strip: 4x2 grid on wider screens, swipe row on phones */
 @media(min-width:641px){.team-strip{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:28px 22px}}
+/* 9+ people: rows of 5, last row centred */
+@media(min-width:641px){
+  .roster:has(>:nth-child(9)),.team-strip:has(>:nth-child(9)){display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px}
+  .roster:has(>:nth-child(9))>li,.team-strip:has(>:nth-child(9))>li{flex:0 0 calc((100% - 80px)/5)}
+}
+@media(min-width:641px) and (max-width:900px){
+  .roster:has(>:nth-child(9))>li,.team-strip:has(>:nth-child(9))>li{flex-basis:calc((100% - 40px)/3)}
+}
