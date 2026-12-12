@@ -11,8 +11,7 @@ export const services = [
 
 export const audienceLinks = [
   { href: "/business-promoters/", label: "For Business Promoters" },
-  { href: "/investors/", label: "For Investors" },
-  { href: "/pe-vc-funds/", label: "For PE/VC Funds" },
+  { href: "/mid-market-investors/", label: "For Mid-Market Investors" },
 ];
 
 export const mainAfterServices = [

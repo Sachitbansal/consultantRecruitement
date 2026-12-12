@@ -28,6 +28,13 @@ const MOVED = {
   '/enquiry/thanks': '/contact/thanks/',
 };
 
+// The two investor audiences merged into one on 12 December 2026. These answer
+// 301 rather than the 308 above, as the change brief asks.
+const MERGED = {
+  '/investors': '/mid-market-investors/',
+  '/pe-vc-funds': '/mid-market-investors/',
+};
+
 const nextConfig = {
   // Required for Docker: produces a minimal self-contained server bundle
   // (.next/standalone) that doesn't need node_modules copied wholesale
@@ -56,6 +63,9 @@ const nextConfig = {
       { source: '/api/:path+/', destination: '/api/:path+', permanent: true },
       ...Object.entries(MOVED).flatMap(([from, to]) =>
         [from, `${from}/`].map((source) => ({ source, destination: to, permanent: true })),
+      ),
+      ...Object.entries(MERGED).flatMap(([from, to]) =>
+        [from, `${from}/`].map((source) => ({ source, destination: to, statusCode: 301 })),
       ),
     ];
   },

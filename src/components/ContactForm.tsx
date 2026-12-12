@@ -88,12 +88,21 @@ export default function ContactForm() {
   const [sending, setSending] = useState(false);
   const router = useRouter();
   const personaRef = useRef<HTMLSelectElement>(null);
+  const [source, setSource] = useState({ src: "", type: "" });
 
   // Audience CTAs link here as /contact/?i=investor and so on; preselect it.
   useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("i");
+    const params = new URLSearchParams(window.location.search);
+    const asked = params.get("i") ?? "";
+    const wanted = contact.personaAliases[asked] ?? asked;
     if (wanted && PERSONAS.includes(wanted) && personaRef.current)
       personaRef.current.value = wanted;
+    // Where the visitor came from (?src=scorecard) and which partner page
+    // (?type=ca-cfo-boutiques) travel with the enquiry as hidden fields.
+    setSource({
+      src: (params.get("src") ?? "").slice(0, 60),
+      type: (params.get("type") ?? "").slice(0, 60),
+    });
   }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -113,6 +122,8 @@ export default function ContactForm() {
       message: data.message ?? "",
       consent: data.consent ?? "",
       website: data.website ?? "", // honeypot
+      src: data.src ?? "",
+      type: data.type ?? "",
     };
 
     const found = validate(values);
@@ -301,6 +312,9 @@ export default function ContactForm() {
         </label>
         {errorFor("consent")}
       </div>
+
+      <input type="hidden" name="src" value={source.src} />
+      <input type="hidden" name="type" value={source.type} />
 
       {/* Bait for form-filling bots. Real visitors never see or tab into it. */}
       <div className="hp" aria-hidden="true">

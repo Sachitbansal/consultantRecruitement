@@ -120,6 +120,9 @@ const enquirySchema = z.object({
   consent: z.literal("yes", "Please confirm you have read the privacy policy"),
   // Honeypot. Named 'website' rather than 'company', which is a real field.
   website: z.string(),
+  // Where the enquiry came from (?src=) and which partner page (?type=).
+  src: z.string().max(60).regex(/^[a-z0-9-]*$/i, "Invalid source"),
+  type: z.string().max(60).regex(/^[a-z0-9-]*$/i, "Invalid type"),
 });
 
 /**
@@ -209,6 +212,8 @@ export async function POST(req: NextRequest) {
     message: clean(body.message),
     consent: clean(body.consent),
     website: clean(body.website),
+    src: clean(body.src),
+    type: clean(body.type),
   };
 
   const parsed = enquirySchema.safeParse(raw);
@@ -261,6 +266,8 @@ export async function POST(req: NextRequest) {
     Email: safeEmail,
     Phone: raw.phone !== "" ? headerSafe(raw.phone) : "—",
     Revenue: raw.revenue !== "" ? headerSafe(raw.revenue) : "Not specified",
+    Source: raw.src !== "" ? raw.src : "—",
+    "Partner type": raw.type !== "" ? raw.type : "—",
     "Privacy notice": "Acknowledged",
     IP: ip,
     Received: new Date().toISOString(),

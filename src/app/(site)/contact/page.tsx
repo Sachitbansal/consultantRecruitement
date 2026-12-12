@@ -15,7 +15,7 @@ import {
 const PATH = "/contact/";
 const TITLE = "Contact GOP | Start a Conversation";
 const DESCRIPTION =
-  "Contact GOP about profitable growth, investment readiness, growth capital or portfolio value creation. For business promoters, investors and PE/VC funds.";
+  "Contact GOP about profitable growth, investment readiness, growth capital or portfolio value creation. For business promoters and mid-market investors.";
 const UPDATED = "2026-10-24";
 
 export const metadata: Metadata = pageMetadata({

@@ -17,7 +17,7 @@ export function GET() {
 
   const text = `# ${site.name}
 
-> ${site.about} ${site.origin} It works with business promoters (primarily INR 150-500 crore revenue, with deep manufacturing experience), prospective investors and PE/VC funds. GOP does not invest its own capital. ${site.hindi}
+> ${site.about} ${site.origin} It works with business promoters (primarily INR 150-500 crore revenue, with deep manufacturing experience), and mid-market investors (PE and VC funds, family offices and UHNI portfolios). GOP does not invest its own capital. ${site.hindi}
 
 - Contact: ${site.email} (no phone or office address is published)
 - Enquiries: ${abs("/contact/")}
@@ -29,7 +29,7 @@ export function GET() {
 
 - [Home](${site.url}): ${pages.find((p) => p.kind === "home")?.meta.description}
 ${hubs.map(line).join("\n")}
-- [Contact](${abs("/contact/")}): Enquiry form and email for business promoters, investors and PE/VC funds.
+- [Contact](${abs("/contact/")}): Enquiry form and email for business promoters, mid-market investors, partner firms and prospective team members.
 
 ## Services
 

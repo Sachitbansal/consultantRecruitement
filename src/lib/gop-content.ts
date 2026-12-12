@@ -53,11 +53,10 @@ export const site = {
 /** Primary call to action, used in the header on every page. */
 export const cta = { label: "Start a Conversation", href: "/contact/" };
 
-/** The three audience journeys. `id` is the contact form's "I am a" value. */
+/** The two audience journeys. `id` is the contact form's "I am a" value. */
 export const audiences = [
   { id: "promoter", label: "Business Promoter", href: "/business-promoters/", cta: "Discuss Your Business Growth" },
-  { id: "investor", label: "Investor", href: "/investors/", cta: "Start an Investor Conversation" },
-  { id: "fund", label: "PE/VC Fund", href: "/pe-vc-funds/", cta: "Discuss Portfolio Value Creation" },
+  { id: "investor", label: "Mid-Market Investor", href: "/mid-market-investors/", cta: "Start an Investor Conversation" },
 ];
 
 export const enquiry = {
@@ -81,19 +80,14 @@ export const enquiry = {
         ],
       },
       {
-        title: "Investors",
+        title: "Mid-market investors",
         items: [
           "The kind of businesses and stage you are interested in",
-          "Whether you want to hear about businesses preparing to raise growth capital",
-          "Any business you would like to introduce to GOP",
-        ],
-      },
-      {
-        title: "PE/VC funds",
-        items: [
           "The portfolio company or opportunity in question",
           "The investment thesis and what must happen after investment",
           "Where execution is falling behind the plan",
+          "Whether you want to hear about businesses preparing to raise growth capital",
+          "Any business you would like to introduce to GOP",
         ],
       },
     ],
@@ -124,8 +118,9 @@ export const contact = {
   submitLabel: "Send Enquiry",
   personas: [
     { value: "promoter", label: "Business Promoter" },
-    { value: "investor", label: "Investor" },
-    { value: "fund", label: "PE/VC Fund" },
+    { value: "investor", label: "Mid-market investor (PE/VC fund, family office, UHNI portfolio)" },
+    { value: "partner", label: "Partner firm" },
+    { value: "join", label: "Interested in joining GOP" },
     { value: "other", label: "Other" },
   ],
   topics: [
@@ -138,6 +133,8 @@ export const contact = {
     "Digital growth and AI",
     "Something else",
   ],
+  /** Old ?i= values from links and bookmarks, mapped to current persona values. */
+  personaAliases: { fund: "investor" } as Record<string, string>,
   revenueOptions: [
     "Below ₹150 crore",
     "₹150–300 crore",

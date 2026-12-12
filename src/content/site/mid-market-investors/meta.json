@@ -1,0 +1,21 @@
+{
+  "title": "For Mid-Market Investors: Portfolio Value Creation | GOP",
+  "description": "Operator-led value creation for mid-market investors: PE and VC funds, family offices and UHNI portfolios with holdings in promoter-led businesses.",
+  "ogImage": "/assets/img/og-gop-operator-led-growth.png",
+  "nodes": [
+    {
+      "@type": "WebPage",
+      "@id": "https://gop.sbssdigital.com/mid-market-investors/#page",
+      "url": "https://gop.sbssdigital.com/mid-market-investors/",
+      "name": "For Mid-Market Investors",
+      "description": "Operator-led value creation for mid-market investors: PE and VC funds, family offices and UHNI portfolios with holdings in promoter-led businesses.",
+      "isPartOf": {
+        "@id": "https://gop.sbssdigital.com/#website"
+      },
+      "about": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}

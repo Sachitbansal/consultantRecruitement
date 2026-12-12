@@ -390,7 +390,7 @@ export function organizationNode(): JsonLdNode {
     ],
     audience: {
       "@type": "BusinessAudience",
-      audienceType: "Promoter-led businesses (primarily INR 150-500 crore revenue), investors and PE/VC funds",
+      audienceType: "Promoter-led businesses (primarily INR 150-500 crore revenue), and mid-market investors (PE and VC funds, family offices and UHNI portfolios)",
     },
     parentOrganization: {
       "@type": "Organization",
