@@ -13,6 +13,7 @@ const company = [
 const resources = [
   { href: "/insights/", label: "Insights" },
   { href: "/glossary/", label: "Glossary" },
+  { href: "/scorecard/", label: "SCALE Scorecard" },
 ];
 
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {

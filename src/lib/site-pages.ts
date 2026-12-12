@@ -541,3 +541,34 @@ export function pageMetadata(opts: {
     },
   };
 }
+
+// ------------------------------------------------- React (form) page JSON-LD
+
+/** JSON-LD for the React-rendered form pages: breadcrumb, WebPage, extras. */
+export function reactPageJsonLd(opts: {
+  path: string;
+  title: string;
+  description: string;
+  crumbs: { name: string; path: string }[];
+  updated: string;
+  extra?: JsonLdNode[];
+}): JsonLdNode {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      breadcrumbNode(opts.crumbs.map((c) => ({ name: c.name, url: abs(c.path) }))),
+      {
+        "@type": "WebPage",
+        "@id": `${abs(opts.path)}#page`,
+        url: abs(opts.path),
+        name: opts.title,
+        description: opts.description,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        inLanguage: "en-IN",
+        dateModified: opts.updated,
+      },
+      ...(opts.extra ?? []),
+    ],
+  };
+}

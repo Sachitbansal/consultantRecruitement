@@ -78,6 +78,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 # missing at runtime.
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
 
+# Files served only through signed links (the investor-readiness checklist).
+COPY --from=builder --chown=nextjs:nodejs /app/private ./private
+
 # Needed at runtime by `prisma migrate deploy` (schema + migration files).
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 

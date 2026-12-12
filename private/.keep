@@ -1,0 +1,2 @@
+Files served only through signed links, never from public/.
+Put GOP_Investor_Readiness_Checklist.pdf here (see src/app/api/checklist/route.ts).
