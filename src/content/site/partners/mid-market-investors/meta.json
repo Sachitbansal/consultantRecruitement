@@ -1,0 +1,21 @@
+{
+  "title": "Partner with GOP: Funds, Family Offices and UHNIs | GOP",
+  "description": "For PE/VC funds, family offices and UHNI portfolios: senior operators who run the first-100-days and value-creation plan inside a portfolio company.",
+  "ogImage": "/assets/img/og-gop-operator-led-growth.png",
+  "nodes": [
+    {
+      "@type": "WebPage",
+      "@id": "https://gop.sbssdigital.com/partners/mid-market-investors/#page",
+      "url": "https://gop.sbssdigital.com/partners/mid-market-investors/",
+      "name": "PE/VC funds, family offices and UHNI portfolios",
+      "description": "For PE/VC funds, family offices and UHNI portfolios: senior operators who run the first-100-days and value-creation plan inside a portfolio company.",
+      "isPartOf": {
+        "@id": "https://gop.sbssdigital.com/#website"
+      },
+      "about": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}

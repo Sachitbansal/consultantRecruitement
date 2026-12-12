@@ -1,0 +1,21 @@
+{
+  "title": "Partner with GOP: Corporate Lawyers and Compliance | GOP",
+  "description": "For corporate lawyers and compliance firms: GOP turns legal and statutory advice into the policies, controls and routines a business runs day to day.",
+  "ogImage": "/assets/img/og-gop-operator-led-growth.png",
+  "nodes": [
+    {
+      "@type": "WebPage",
+      "@id": "https://gop.sbssdigital.com/partners/legal-compliance/#page",
+      "url": "https://gop.sbssdigital.com/partners/legal-compliance/",
+      "name": "Corporate lawyers and compliance firms",
+      "description": "For corporate lawyers and compliance firms: GOP turns legal and statutory advice into the policies, controls and routines a business runs day to day.",
+      "isPartOf": {
+        "@id": "https://gop.sbssdigital.com/#website"
+      },
+      "about": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}

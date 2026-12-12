@@ -1,0 +1,21 @@
+{
+  "title": "Partner with GOP: Firms That Advise Promoters | GOP",
+  "description": "Partner with GOP: CA and CFO firms, M&A boutiques, investors, ERP vendors, lawyers and industry bodies bring GOP in for growth and execution work.",
+  "ogImage": "/assets/img/og-gop-operator-led-growth.png",
+  "nodes": [
+    {
+      "@type": "WebPage",
+      "@id": "https://gop.sbssdigital.com/partners/#page",
+      "url": "https://gop.sbssdigital.com/partners/",
+      "name": "Partners",
+      "description": "Partner with GOP: CA and CFO firms, M&A boutiques, investors, ERP vendors, lawyers and industry bodies bring GOP in for growth and execution work.",
+      "isPartOf": {
+        "@id": "https://gop.sbssdigital.com/#website"
+      },
+      "about": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Partner with GOP: Industry Bodies and Banks | GOP",
+  "description": "For industry bodies and bank relationship managers: GOP diagnostic sessions and workshops that help your members and borrowers grow, not just survive.",
+  "ogImage": "/assets/img/og-gop-operator-led-growth.png",
+  "nodes": [
+    {
+      "@type": "WebPage",
+      "@id": "https://gop.sbssdigital.com/partners/industry-bodies-banks/#page",
+      "url": "https://gop.sbssdigital.com/partners/industry-bodies-banks/",
+      "name": "Industry bodies and bank relationship managers",
+      "description": "For industry bodies and bank relationship managers: GOP diagnostic sessions and workshops that help your members and borrowers grow, not just survive.",
+      "isPartOf": {
+        "@id": "https://gop.sbssdigital.com/#website"
+      },
+      "about": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ const company = [
   { href: "/about/", label: "About GOP" },
   { href: "/our-people/", label: "Our People" },
   { href: "/experience-outcomes/", label: "Experience and Outcomes" },
+  { href: "/partners/", label: "Partners" },
 ];
 const resources = [
   { href: "/insights/", label: "Insights" },

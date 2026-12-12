@@ -1,0 +1,21 @@
+{
+  "title": "Partner with GOP: M&A and Fundraising Boutiques | GOP",
+  "description": "For mid-market M&A and fundraising boutiques: GOP prepares the business before the mandate and delivers the plan after it, while you run the transaction.",
+  "ogImage": "/assets/img/og-gop-operator-led-growth.png",
+  "nodes": [
+    {
+      "@type": "WebPage",
+      "@id": "https://gop.sbssdigital.com/partners/ma-fundraising-boutiques/#page",
+      "url": "https://gop.sbssdigital.com/partners/ma-fundraising-boutiques/",
+      "name": "Mid-market M&A and fundraising boutiques",
+      "description": "For mid-market M&A and fundraising boutiques: GOP prepares the business before the mandate and delivers the plan after it, while you run the transaction.",
+      "isPartOf": {
+        "@id": "https://gop.sbssdigital.com/#website"
+      },
+      "about": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}

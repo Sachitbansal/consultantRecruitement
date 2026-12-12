@@ -1,0 +1,21 @@
+{
+  "title": "Partner with GOP: ERP, MES and Automation Vendors | GOP",
+  "description": "For ERP, MES and automation vendors: GOP prepares the business and drives adoption, so the processes, ownership and habits change with the system.",
+  "ogImage": "/assets/img/og-gop-operator-led-growth.png",
+  "nodes": [
+    {
+      "@type": "WebPage",
+      "@id": "https://gop.sbssdigital.com/partners/erp-mes-automation/#page",
+      "url": "https://gop.sbssdigital.com/partners/erp-mes-automation/",
+      "name": "ERP, MES and automation vendors",
+      "description": "For ERP, MES and automation vendors: GOP prepares the business and drives adoption, so the processes, ownership and habits change with the system.",
+      "isPartOf": {
+        "@id": "https://gop.sbssdigital.com/#website"
+      },
+      "about": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}

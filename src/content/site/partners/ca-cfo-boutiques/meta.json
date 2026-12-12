@@ -1,0 +1,21 @@
+{
+  "title": "Partner with GOP: CA and CFO Boutiques | GOP",
+  "description": "For CA and CFO boutiques: bring GOP in for the growth side of your promoter clients while you remain their finance adviser, under a written MOU.",
+  "ogImage": "/assets/img/og-gop-operator-led-growth.png",
+  "nodes": [
+    {
+      "@type": "WebPage",
+      "@id": "https://gop.sbssdigital.com/partners/ca-cfo-boutiques/#page",
+      "url": "https://gop.sbssdigital.com/partners/ca-cfo-boutiques/",
+      "name": "CA and CFO boutiques",
+      "description": "For CA and CFO boutiques: bring GOP in for the growth side of your promoter clients while you remain their finance adviser, under a written MOU.",
+      "isPartOf": {
+        "@id": "https://gop.sbssdigital.com/#website"
+      },
+      "about": {
+        "@id": "https://gop.sbssdigital.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}
