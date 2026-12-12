@@ -54,7 +54,7 @@ export default function ChecklistPage() {
               <strong>What is the investor-readiness checklist?</strong> The Investor-Readiness
               Diligence Checklist for ₹150–500 cr Manufacturers is a 60-question checklist, in 10
               sections, of what investors commonly diligence in a mid-size manufacturer, with the
-              evidence to keep ready. It is free to download.
+              evidence to keep ready. It is free to download, and you can work through it with your finance and operations heads in about two hours.
             </p>
           </div>
 

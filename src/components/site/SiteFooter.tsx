@@ -18,6 +18,7 @@ const resources = [
   { href: "/glossary/", label: "Glossary" },
   { href: "/scorecard/", label: "SCALE Scorecard" },
   { href: "/resources/investor-readiness-checklist/", label: "Investor-Readiness Checklist" },
+  { href: "/faqs/", label: "FAQs" },
 ];
 
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {

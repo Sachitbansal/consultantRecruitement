@@ -198,7 +198,16 @@ export function h1Of(html: string): string {
 }
 
 /** Q&A pairs from the visible FAQ section (h3 question, following p answer). */
+/** Marks a page (/faqs/) whose every h3 + p pair is a question and answer. */
+const FAQ_PAGE = "<!-- faq-page -->";
+
 export function faqOf(html: string): { q: string; a: string }[] {
+  if (html.includes(FAQ_PAGE)) {
+    return Array.from(
+      html.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g),
+      (m) => ({ q: decode(m[1]), a: decode(m[2]) }),
+    );
+  }
   const start = html.search(/<h2>Frequently asked questions<\/h2>/);
   if (start < 0) return [];
   const rest = html.slice(start + 1);
@@ -217,6 +226,12 @@ export function faqOf(html: string): { q: string; a: string }[] {
  * the FAQPage schema still matches visible content.
  */
 export function faqAccordion(html: string): string {
+  if (html.includes(FAQ_PAGE)) {
+    return html.replace(
+      /<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g,
+      '<details class="faq"><summary><h3>$1</h3></summary><p>$2</p></details>',
+    );
+  }
   const start = html.search(/<h2>Frequently asked questions<\/h2>/);
   if (start < 0) return html;
   const rest = html.slice(start + 1);

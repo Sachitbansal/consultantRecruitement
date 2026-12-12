@@ -47,7 +47,9 @@ const BANNED = [
   [/skin\s+in\s+the\s+game/i, "skin-in-the-game language"],
   [/project[-\s]cost/i, "project-cost language"],
   [/cost[-\s]basis/i, "cost-basis language"],
-  [/\bfees?\b/i, "fee language"],
+  // Allowed only on /faqs/, whose owner-approved answer says fees are agreed
+  // in writing after the diagnostic. No amounts, anywhere.
+  [/\bfees?\b/i, "fee language", /(^|[/\\])faqs([./\\]|$)/],
   [/\bretainers?\b/i, "retainer language"],
   [/performance[-\s]linked/i, "performance-linked fee language"],
   [/milestone[-\s]linked/i, "milestone-linked fee language"],
@@ -146,8 +148,14 @@ const scanTargets = [
   path.join(ROOT, "src/lib/gop-content.ts"),
 ];
 for (const file of scanTargets) {
-  const text = fs.readFileSync(file, "utf8");
-  for (const [re, label] of BANNED) {
+  // GOP's Quora profile URL carries a name that is otherwise not published;
+  // the link itself is approved (change brief, 5 Dec 2026).
+  const text = fs
+    .readFileSync(file, "utf8")
+    .replace(/https:\/\/www\.quora\.com\/profile\/[A-Za-z0-9-]+/g, "QUORA_URL");
+  const rel = path.relative(ROOT, file);
+  for (const [re, label, allowIn] of BANNED) {
+    if (allowIn && allowIn.test(rel.replace(/^\.next[/\\]server[/\\]app[/\\]/, "").replace(/^src[/\\]content[/\\]site[/\\]/, ""))) continue;
     const g = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g");
     for (const m of text.matchAll(g)) {
       const line = text.slice(0, m.index).split("\n").length;
