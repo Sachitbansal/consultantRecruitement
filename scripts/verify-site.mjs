@@ -40,8 +40,8 @@ const VERBOSE = process.argv.includes("--verbose");
 // "scale" is an ordinary verb on this site; the framework name is caught by
 // its punctuated and "Matrix" forms.
 const BANNED = [
-  [/S\.\s?C\.\s?A\.\s?L\.\s?E\.?/, "S.C.A.L.E. framework name"],
-  [/\bSCALE\s+Matrix\b/i, "S.C.A.L.E. framework name"],
+  // The S.C.A.L.E. Matrix was made public by the change brief of 5 Dec 2026
+  // (the SCALE Scorecard and /join-us/), so its name is no longer banned.
   [/\bBRIDGE\b/, "BRIDGE framework name"],
   [/\bBRIDGE\s+(framework|model|method)/i, "BRIDGE framework name"],
   [/skin\s+in\s+the\s+game/i, "skin-in-the-game language"],

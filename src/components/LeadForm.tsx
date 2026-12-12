@@ -51,6 +51,14 @@ export default function LeadForm({ kind, fields, submitLabel, extra, onDone, not
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
+    // ?track=embedded-operator and the like preselect a matching option.
+    for (const fld of fields) {
+      const want = (p.get(fld.name) ?? "").toLowerCase().replace(/-/g, " ");
+      if (fld.type !== "select" || !want) continue;
+      const hit = fld.options.find((o) => o.toLowerCase() === want);
+      const el = document.getElementById(`${uid}-${fld.name}`) as HTMLSelectElement | null;
+      if (hit && el) el.value = hit;
+    }
     const utm = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]
       .filter((k) => p.get(k))
       .map((k) => `${k}=${p.get(k)}`)
@@ -60,6 +68,7 @@ export default function LeadForm({ kind, fields, submitLabel, extra, onDone, not
       utm: utm.slice(0, 300),
       referrer: document.referrer.slice(0, 300),
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
