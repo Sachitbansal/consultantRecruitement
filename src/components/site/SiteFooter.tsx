@@ -10,6 +10,8 @@ const company = [
   { href: "/our-people/", label: "Our People" },
   { href: "/experience-outcomes/", label: "Experience and Outcomes" },
   { href: "/partners/", label: "Partners" },
+  { href: "/join-us/", label: "Join GOP" },
+  { href: "/join-us/embedded-operator/", label: "Embedded Operator role" },
 ];
 const resources = [
   { href: "/insights/", label: "Insights" },

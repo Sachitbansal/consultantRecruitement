@@ -1,0 +1,67 @@
+{
+  "title": "Job Opening: Embedded Operator – Chief of Staff | GOP",
+  "description": "Embedded Operator – Chief of Staff at GOP: drive execution inside promoter-led client businesses. Pune, Noida or Navi Mumbai. ₹12 lakh fixed + up to ₹6 lakh.",
+  "ogImage": "/assets/img/og-gop-operator-led-growth.png",
+  "nodes": [
+    {
+      "@type": "JobPosting",
+      "@id": "https://gop.sbssdigital.com/join-us/embedded-operator/#job",
+      "title": "Embedded Operator – Chief of Staff",
+      "description": "<p>You are GOP's embedded operator at the client. You sit between our practice leads and the promoter's leadership team. You turn expert thinking into action inside the client's organisation, and you make sure the work moves every day, not just in review meetings.</p><p>What you will do: own the ground truth, bridge experts and client, get things done, adapt to reality, run the rhythm, and protect GOP and the client.</p><p>Experience: about 5–12 years. Strong backgrounds include Chief of Staff, Founder's or Promoter's Office, Executive Assistant to a CEO, MD or promoter, business operations, PMO or early-career consulting. Graduate in any discipline.</p><p>Compensation: ₹12 lakh fixed + up to ₹6 lakh linked to performance (₹18 lakh total at full achievement). Full-time, GOP employee, reporting to the GOP Engagement Lead.</p>",
+      "datePosted": "2026-12-02",
+      "validThrough": "2027-01-15T23:59:59+05:30",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+        "@type": "Organization",
+        "name": "SBSSdigital LLP (Growth Operating Partners)",
+        "sameAs": "https://gop.sbssdigital.com/",
+        "logo": "https://gop.sbssdigital.com/assets/img/gop-growth-operating-partners-logo.webp"
+      },
+      "jobLocation": [
+        {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Pune",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Noida",
+            "addressRegion": "Uttar Pradesh",
+            "addressCountry": "IN"
+          }
+        },
+        {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Navi Mumbai",
+            "addressRegion": "Maharashtra",
+            "addressCountry": "IN"
+          }
+        }
+      ],
+      "applicantLocationRequirements": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "INR",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 1200000,
+          "maxValue": 1800000,
+          "unitText": "YEAR"
+        }
+      },
+      "directApply": false,
+      "url": "https://gop.sbssdigital.com/join-us/embedded-operator/"
+    }
+  ]
+}
