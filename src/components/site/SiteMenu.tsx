@@ -75,7 +75,7 @@ export default function SiteMenu({ current }: { current: string }) {
         aria-controls="site-menu"
         onClick={() => setOpen((o) => !o)}
       >
-        <span className="bars" aria-hidden="true">
+        <span className="burger" aria-hidden="true">
           <span />
           <span />
           <span />

@@ -659,7 +659,8 @@ form.enq.lead{max-width:none}
 .menubtn{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:10px 14px;min-height:44px;font:inherit;font-weight:600;font-size:.94rem;color:var(--navy);cursor:pointer;flex:none}
 .menubtn:hover{border-color:var(--navy);background:var(--tint)}
 .menubtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.menubtn .bars span{display:block;width:18px;height:2px;background:var(--navy);margin:3px 0}
+.menubtn .burger{display:flex;flex-direction:column;justify-content:space-between;width:18px;height:14px}
+.menubtn .burger span{display:block;height:2px;border-radius:1px;background:var(--navy)}
 .hdr .nav{margin-left:auto}
 .menu{position:fixed;inset:0;z-index:100;background:var(--navy);color:#fff;overflow-y:auto;overscroll-behavior:contain}
 .menu[hidden]{display:none}
